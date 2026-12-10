@@ -2,7 +2,9 @@
 
 ## Supabase leaderboard is connected
 
-The Supabase project `foqeguymcuycchytsskx` now has the `blockdive_leaderboard` table and a deployed `leaderboard` Edge Function. The function's public GET endpoint returns the current top scores; POST saves a nickname's score only if it beats that nickname's previous all-time best, independent of the question set.
+The Supabase project `foqeguymcuycchytsskx` has the `blockdive_leaderboard` table and a deployed `leaderboard` Edge Function. Its public GET endpoint returns the current top scores; POST saves a nickname's score only if it beats that nickname's previous all-time best, independent of the question set. Both the GET path and a valid POST were live-tested successfully; the temporary test row was deleted immediately afterward. The results screen includes the nickname field and a **Post score** button; failed global saves now show the actual error and keep a clearly labeled device-only backup.
+
+The gameplay view now uses a full-screen, pixel-inspired deep-ocean layout with a surface line, ship, fish silhouettes, depth/score HUD, prompt card, and bottom answer/timer controls. A block-style Robloxian replaces the old icon. The ocean remains crisp (no backdrop blur); after each accepted answer the Robloxian smoothly descends to a deeper position and stays there, with water effects animating during the dive. The Roblox Horror Games bank includes curated titles such as The Mimic and Apeirophobia, with common hits kept at low rarity scores.
 
 The browser uses the Supabase publishable key, which is intended to be public. The elevated service-role key stays inside the Edge Function environment. RLS is enabled on the table; only the server-side function can read/write it.
 
