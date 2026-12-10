@@ -1,8 +1,8 @@
--- Run this once in the Supabase SQL Editor.
+-- Run this once in the Supabase SQL Editor for a new database.
 CREATE TABLE IF NOT EXISTS public.blockdive_leaderboard (
   nickname_key TEXT PRIMARY KEY,
   nickname TEXT NOT NULL,
-  best_score INTEGER NOT NULL CHECK (best_score >= 0 AND best_score <= 700),
+  best_score INTEGER NOT NULL CHECK (best_score >= 0 AND best_score <= 1400),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -25,12 +25,11 @@ BEGIN
   IF p_nickname IS NULL OR p_nickname !~ '^[A-Za-z0-9 _.-]{2,20}$' THEN
     RAISE EXCEPTION 'Invalid nickname';
   END IF;
-  IF p_score IS NULL OR p_score < 0 OR p_score > 700 THEN
+  IF p_score IS NULL OR p_score < 0 OR p_score > 1400 THEN
     RAISE EXCEPTION 'Invalid score';
   END IF;
 
   v_key := lower(regexp_replace(trim(p_nickname), '\s+', ' ', 'g'));
-  -- Serialize submissions per nickname so a lower concurrent score cannot replace a higher one.
   PERFORM pg_advisory_xact_lock(hashtext(v_key));
   SELECT best_score INTO v_previous
     FROM public.blockdive_leaderboard

@@ -1,5 +1,5 @@
 const TOP_LIMIT = 8;
-const MAX_SCORE = 700;
+const MAX_SCORE = 1400;
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'apikey, content-type, x-client-info',

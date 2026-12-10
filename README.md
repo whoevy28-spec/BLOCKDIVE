@@ -12,4 +12,6 @@ The game is a static site in `public/index.html` and can be published to any sta
 
 ## Fair-play note
 
-Nicknames are case-insensitive and scores are range-checked from 0 to 700. Since the browser submits the final score, a technically savvy user could still spoof it; robust anti-cheat would require validating each round and answer server-side.
+Nicknames are case-insensitive and scores are range-checked from 0 to 1,400 (seven questions, up to 200 points each). The answer ladder is 10 / 50 / 75 / 100 / 150 / 200; well-known front-page hits are capped at 10, while less obvious specific titles can reach the top tier. Since the browser submits the final score, a technically savvy user could still spoof it; robust anti-cheat would require validating each round and answer server-side.
+
+The updated bank has 30 randomized question topics and 1,075 accepted answer entries, including a dedicated Anime Battlegrounds prompt and broader anime, shooter, survival, fighting, tower-defense, and story-game lists.
